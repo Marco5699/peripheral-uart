@@ -1,23 +1,11 @@
-#
-# Copyright (c) 2018 Nordic Semiconductor
-#
-# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
-#
 cmake_minimum_required(VERSION 3.20.0)
-
+list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
-project(NONE)
-
-# NORDIC SDK APP START
-target_sources(app PRIVATE
-  src/main.c
-)
-
-# Include UART ASYNC API adapter
-target_sources_ifdef(CONFIG_BT_NUS_UART_ASYNC_ADAPTER app PRIVATE
-  src/uart_async_adapter.c
-)
-
-# NORDIC SDK APP END
-
+project(peripheral_uart)
+if(CONFIG_BOARD_AERORX_R1_UF2)
+  target_sources(app PRIVATE src/aerorx_test.c)
+else()
+  target_sources(app PRIVATE src/main.c)
+  target_sources_ifdef(CONFIG_BT_NUS_UART_ASYNC_ADAPTER app PRIVATE src/uart_async_adapter.c)
+endif()
 zephyr_library_include_directories(.)

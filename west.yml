@@ -1,0 +1,10 @@
+manifest:
+  version: '1.2'
+  projects:
+    - name: sdk-nrf
+      path: nrf
+      url: https://github.com/jitingcn/sdk-nrf.git
+      revision: v3.3-branch
+      import: true
+  self:
+    path: peripheral-uart

@@ -22,8 +22,8 @@
 };
 
 / {
-	model = "AeroRX nRF52840 Receiver R1";
-	compatible = "aerorx_r1_uf2";
+	model = "Dawn RX 1 nRF52840 Receiver R1";
+	compatible = "dawn_rx_1_uf2";
 
 	chosen {
 		zephyr,console = &cdc_acm_uart;

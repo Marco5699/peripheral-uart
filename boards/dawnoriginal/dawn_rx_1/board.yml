@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 board:
-  name: aerorx_r1_uf2
-  full_name: AeroRX R1
-  vendor: aerorx
+  name: dawn_rx_1_uf2
+  full_name: Dawn RX 1
+  vendor: dawnoriginal
   socs:
     - name: nrf52840

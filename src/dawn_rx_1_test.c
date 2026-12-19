@@ -5,7 +5,7 @@
 #include <bluetooth/services/nus.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/atomic.h>
-LOG_MODULE_REGISTER(aerorx_test);
+LOG_MODULE_REGISTER(dawn_rx_1_test);
 static const struct gpio_dt_spec green = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
 static const struct gpio_dt_spec red = GPIO_DT_SPEC_GET(DT_ALIAS(led1), gpios);
 static atomic_t linked;

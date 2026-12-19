@@ -1,4 +1,4 @@
-name: Build AeroRX BLE Test
+name: Build Dawn RX 1
 on:
   push:
     branches: [aerorx-ble-test]
@@ -35,15 +35,15 @@ jobs:
       - name: Build
         working-directory: workspace
         run: |
-          west build -p always -b aerorx_r1_uf2/nrf52840 peripheral-uart -- -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE=aerorx.conf -DDTC_OVERLAY_FILE=aerorx.overlay
+          west build -p always -b dawn_rx_1_uf2/nrf52840 peripheral-uart -- -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE=dawn_rx_1.conf -DDTC_OVERLAY_FILE=dawn_rx_1.overlay
           mkdir -p artifacts
           uf2=$(find build -name zephyr.uf2 -print -quit)
           test -n "$uf2"
-          cp "$uf2" artifacts/AeroRX_BLE_Test.uf2
+          cp "$uf2" artifacts/Dawn_RX_1.uf2
           hex="${uf2%.uf2}.hex"
-          if [ -f "$hex" ]; then cp "$hex" artifacts/AeroRX_BLE_Test.hex; fi
+          if [ -f "$hex" ]; then cp "$hex" artifacts/Dawn_RX_1.hex; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: AeroRX-BLE-Test
+          name: Dawn-RX-1
           path: workspace/artifacts/
           if-no-files-found: error

@@ -1,9 +1,9 @@
 # Copyright (c) 2024 Nordic Semiconductor ASA
 # SPDX-License-Identifier: Apache-2.0
 
-identifier: aerorx_r1_uf2
-name: aerorx_r1_uf2
-vendor: aerorx
+identifier: dawn_rx_1_uf2
+name: dawn_rx_1_uf2
+vendor: dawnoriginal
 type: mcu
 arch: arm
 ram: 256

@@ -1,0 +1,2 @@
+config BOARD_DAWN_RX_1_UF2
+	select SOC_NRF52840_QIAA

@@ -17,7 +17,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build gperf device-tree-compiler python3-venv wget xz-utils
           python3 -m venv ~/.venv
-          ~/.venv/bin/pip install west ninja
+          ~/.venv/bin/pip install west ninja cmake==3.31.6
           echo "$HOME/.venv/bin" >> "$GITHUB_PATH"
       - name: Install SDK
         run: |
@@ -25,6 +25,7 @@ jobs:
           tar xf zephyr-sdk-0.17.4_linux-x86_64_minimal.tar.xz -C ~/
           ~/zephyr-sdk-0.17.4/setup.sh -c -t arm-zephyr-eabi
           echo "ZEPHYR_SDK_INSTALL_DIR=$HOME/zephyr-sdk-0.17.4" >> "$GITHUB_ENV"
+          echo "ZEPHYR_TOOLCHAIN_VARIANT=zephyr" >> "$GITHUB_ENV"
       - name: Initialize workspace
         working-directory: workspace
         run: |
@@ -35,7 +36,7 @@ jobs:
       - name: Build
         working-directory: workspace
         run: |
-          west build -p always -b dawn_rx_1_uf2/nrf52840 peripheral-uart -- -DBOARD_ROOT="$PWD/peripheral-uart" -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE=dawn_rx_1.conf -DDTC_OVERLAY_FILE=dawn_rx_1.overlay
+          west build -p always -b dawn_rx_1_uf2/nrf52840 peripheral-uart -- -DBOARD_ROOT="$PWD/peripheral-uart" -DZEPHYR_TOOLCHAIN_VARIANT=zephyr -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE=dawn_rx_1.conf -DDTC_OVERLAY_FILE=dawn_rx_1.overlay
           mkdir -p artifacts
           uf2=$(find build -name zephyr.uf2 -print -quit)
           test -n "$uf2"

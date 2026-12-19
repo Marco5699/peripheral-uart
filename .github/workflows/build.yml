@@ -1,0 +1,49 @@
+name: Build AeroRX BLE Test
+on:
+  push:
+    branches: [aerorx-ble-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: workspace/peripheral-uart
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gperf device-tree-compiler python3-venv wget xz-utils
+          python3 -m venv ~/.venv
+          ~/.venv/bin/pip install west ninja
+          echo "$HOME/.venv/bin" >> "$GITHUB_PATH"
+      - name: Install SDK
+        run: |
+          wget -q https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.17.4/zephyr-sdk-0.17.4_linux-x86_64_minimal.tar.xz
+          tar xf zephyr-sdk-0.17.4_linux-x86_64_minimal.tar.xz -C ~/
+          ~/zephyr-sdk-0.17.4/setup.sh -c -t arm-zephyr-eabi
+          echo "ZEPHYR_SDK_INSTALL_DIR=$HOME/zephyr-sdk-0.17.4" >> "$GITHUB_ENV"
+      - name: Initialize workspace
+        working-directory: workspace
+        run: |
+          west init -l peripheral-uart
+          west update --narrow -o=--depth=1
+          west zephyr-export
+          pip install -r zephyr/scripts/requirements.txt -r nrf/scripts/requirements-build.txt -r bootloader/mcuboot/scripts/requirements.txt
+      - name: Build
+        working-directory: workspace
+        run: |
+          west build -p always -b aerorx_r1_uf2/nrf52840 peripheral-uart -- -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE=aerorx.conf -DDTC_OVERLAY_FILE=aerorx.overlay
+          mkdir -p artifacts
+          uf2=$(find build -name zephyr.uf2 -print -quit)
+          test -n "$uf2"
+          cp "$uf2" artifacts/AeroRX_BLE_Test.uf2
+          hex="${uf2%.uf2}.hex"
+          if [ -f "$hex" ]; then cp "$hex" artifacts/AeroRX_BLE_Test.hex; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AeroRX-BLE-Test
+          path: workspace/artifacts/
+          if-no-files-found: error

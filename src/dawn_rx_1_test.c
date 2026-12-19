@@ -28,7 +28,7 @@ int main(void) {
  gpio_pin_configure_dt(&red, GPIO_OUTPUT_INACTIVE);
  int err = bt_enable(NULL);
  if (!err) err = bt_nus_init(&nus);
- if (!err) err = bt_le_adv_start(BT_LE_ADV_CONN, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
+ if (!err) err = bt_le_adv_start(BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN, BT_GAP_ADV_FAST_INT_MIN_2, BT_GAP_ADV_FAST_INT_MAX_2, NULL), ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
  if (err) { LOG_ERR("BLE init %d", err); gpio_pin_set_dt(&red, 1); return 0; }
  while (1) {
   if (atomic_get(&linked)) gpio_pin_set_dt(&green, 1);
